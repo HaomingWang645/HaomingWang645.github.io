@@ -635,6 +635,7 @@ h2 a:hover { color: $accent; }
 .publications .venue-badge div { color: inherit; font-weight: 700; }
 
 // Soft venue tints keep the taxonomy without the heavy, saturated banners.
+.venue-default,
 .venue-cvpr,
 .venue-iccv {
   background: $accent-soft !important;
@@ -693,6 +694,13 @@ h2 a:hover { color: $accent; }
   border-radius: 0.4rem;
   box-shadow: 0 1px 3px rgba(15,23,42,0.08), 0 1px 2px rgba(15,23,42,0.04);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+// Keep portrait thumbnails as compact as the landscape images in Others.
+.others-section .preview {
+  width: auto;
+  max-width: 100%;
+  max-height: 8rem;
 }
 
 .publications .bibliography > li:hover .preview {
