@@ -37,6 +37,8 @@ The `categories` value in each post's YAML front matter controls where it appear
 
 For a `research_pub` post, `homepage_group: others` moves its publication card from Selected publications to Others. In the Others section, `hidden: true` suppresses the card. The homepage news table shows the eight newest eligible posts; `news.md` shows the full archive. Both sort by the front matter `date`.
 
+For forthcoming papers in Others, `publication_year` overrides the displayed year while `date` continues to control the sort order.
+
 Selected-publication cards read these front matter fields: `title`, `date`, `authors`, `venue`, `venue_badge`, `venue_badge_class`, `image`, and optional links such as `paper`, `arxiv`, `code`, `poster`, `slides`, `website`, and `video`. In Others, `homepage_badge` can override the badge text. The `paper` field drives the **Paper** button and the accepted-paper link in news; `arxiv` drives a separate **arXiv** button. Put local PDFs in `pdfs/` and link them with a root-relative path such as `/pdfs/eccv26_paper.pdf`. Post body text becomes the short abstract shown below a publication card.
 
 When announcing an acceptance, update the existing paper post's category, venue fields, and date. For a same-day post in China, use an explicit `+08:00` timestamp; a future UTC timestamp is omitted from the Jekyll build until that time arrives. See `_posts/2026-09-25-vlm-latent-shaping.markdown` for an accepted-paper example and `_posts/2026-06-17-latentstate.markdown` for a local Paper PDF plus a separate arXiv link.
