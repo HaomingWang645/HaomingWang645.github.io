@@ -200,7 +200,7 @@
                   <div class="title">{{ post.title }}</div>
                   <div class="author">{{ post.authors }}</div>
                   <div class="periodical">
-                    {% if post.venue %}<em>{{ post.venue }}</em>, {% endif %}{{ post.date | date: "%Y" }}
+                    {% include publication_venue.html post=post venue=post.venue %}
                   </div>
                   <div class="links">
                     {% if post.paper %}<a href="{{ post.paper }}" class="btn btn-sm z-depth-0" role="button" target="_blank">Paper</a>{% endif %}
@@ -245,7 +245,7 @@
                   <div class="title">{{ post.title }}</div>
                   <div class="author">{{ post.authors }}</div>
                   <div class="periodical">
-                    {% if post.venue %}<em class="venue-accepted">{{ post.venue }}</em>, {% endif %}{{ post.date | date: "%Y" }}
+                    {% include publication_venue.html post=post venue=post.venue accepted=true %}
                   </div>
                   <div class="links">
                     {% if post.paper %}<a href="{{ post.paper }}" class="btn btn-sm z-depth-0" role="button" target="_blank">Paper</a>{% endif %}
@@ -300,8 +300,7 @@
                 <div class="col-sm-9">
                   <div class="title">{{ post.title }}</div>
                   <div class="author">{{ post.authors }}</div>
-                  {% assign other_year = post.date | date: "%Y" %}
-                  <div class="periodical"><em>{{ other_periodical }}</em>, {{ post.publication_year | default: other_year }}</div>
+                  <div class="periodical">{% include publication_venue.html post=post venue=other_periodical %}</div>
                   <div class="links">
                     {% if post.paper %}<a href="{{ post.paper }}" class="btn btn-sm z-depth-0" role="button" target="_blank">Paper</a>{% endif %}
                     {% if post.arxiv %}<a href="{{ post.arxiv }}" class="btn btn-sm z-depth-0" role="button" target="_blank">arXiv</a>{% endif %}

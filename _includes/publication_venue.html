@@ -1,0 +1,8 @@
+{%- assign fallback_year = include.post.date | date: "%Y" -%}
+{%- assign venue_year = include.post.publication_year | default: fallback_year | append: "" -%}
+{%- assign venue_text = include.venue | strip_html -%}
+{%- if include.venue and include.venue != "" -%}
+<em{% if include.accepted %} class="venue-accepted"{% endif %}>{{ include.venue }}</em>{% unless venue_text contains venue_year %}, {{ venue_year }}{% endunless %}
+{%- else -%}
+{{ venue_year }}
+{%- endif -%}
