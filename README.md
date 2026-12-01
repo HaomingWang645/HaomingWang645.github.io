@@ -35,7 +35,7 @@ The `categories` value in each post's YAML front matter controls where it appear
 | `research_arxiv` | Others | “New preprint” |
 | `others` | Others | Not included |
 
-For a `research_pub` post, `homepage_group: others` moves its publication card from Selected publications to Others. In the Others section, `hidden: true` suppresses the card. The homepage news table shows the eight newest eligible posts; `news.md` shows the full archive. Both sort by the front matter `date`.
+For a `research_pub` post, `homepage_group: others` moves its publication card from Selected publications to Others. In the Others section, `hidden: true` suppresses the card. The homepage news table shows the five newest eligible posts; `news.md` shows the full archive. Both sort by the front matter `date`.
 
 For forthcoming papers in Others, `publication_year` overrides the displayed year while `date` continues to control the sort order.
 

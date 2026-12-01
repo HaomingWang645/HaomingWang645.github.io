@@ -149,7 +149,7 @@
               {% assign news_recent = site.posts | where: "categories", "research_recent" %}
               {% assign news_arxiv = site.posts | where: "categories", "research_arxiv" %}
               {% assign news_combined = news_award | concat: news_recent | concat: news_pub | concat: news_arxiv | sort: "date" | reverse %}
-              {% for post in news_combined limit: 8 %}
+              {% for post in news_combined limit: 5 %}
               <tr>
                 <th scope="row" style="width: 22%;">{{ post.date | date: "%b %d, %Y" }}</th>
                 <td>
@@ -172,7 +172,7 @@
               {% endfor %}
             </table>
           </div>
-          {% if news_combined.size > 8 %}
+          {% if news_combined.size > 5 %}
           <p class="news-more"><a href="{{ site.baseurl }}/news/">see all news &rarr;</a></p>
           {% endif %}
         </div>
